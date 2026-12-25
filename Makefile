@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: test system-deps dev-deps deps style lint install help docs
+.PHONY: test gpu-image gpu-test system-deps dev-deps deps style lint install help docs
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
@@ -62,6 +62,12 @@ hub-deps:  ## install deps for torch hub use
 
 deps:	## install 🐸 requirements.
 	pip install -r requirements.txt
+
+gpu-image:	## build the GPU validation image.
+	docker build -f Dockerfile.gpu -t tts-gpu:local .
+
+gpu-test:	## run test suites sequentially on GPU containers.
+	./scripts/validate_gpu.sh
 
 install:	## install 🐸 TTS for development.
 	pip install -e .[all]

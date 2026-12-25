@@ -1,0 +1,15 @@
+# GPU validation environment for NidhiBharani/TTS.
+# Requires Docker with the NVIDIA Container Toolkit; run with `--gpus all`.
+FROM python:3.10-slim-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONUNBUFFERED=1 NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,utility
+
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential curl espeak espeak-ng ffmpeg git libsndfile1-dev make && rm -rf /var/lib/apt/lists/*
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
+
+WORKDIR /work
+COPY . /work
+
+RUN python -m pip install --upgrade pip setuptools wheel build && python -m pip install -e ".[all]" && python setup.py egg_info && python -c "import torch; assert torch.version.cuda is not None, \"CUDA-enabled PyTorch wheel required\"; print(\"torch\", torch.__version__, \"cuda\", torch.version.cuda)"
