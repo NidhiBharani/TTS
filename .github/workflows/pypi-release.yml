@@ -19,7 +19,7 @@ jobs:
           if [[ "v$version" != "$tag" ]]; then
             exit 1
           fi
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
       - run: |
@@ -39,7 +39,7 @@ jobs:
         python-version: ["3.10"]
     steps:
       - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - run: |
@@ -75,7 +75,7 @@ jobs:
           username=__token__
           password=${{ secrets.PYPI_TOKEN }}
           EOF
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
       - run: |
