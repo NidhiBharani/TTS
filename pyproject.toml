@@ -1,12 +1,12 @@
 [build-system]
-requires = ["setuptools", "wheel", "Cython", "numpy==1.19.5"]
+requires = ["setuptools", "wheel", "Cython", "numpy==1.23.5"]
 
 [flake8]
 max-line-length=120
 
 [tool.black]
 line-length = 120
-target-version = ['py38']
+target-version = ['py310']
 exclude = '''
 
 (
@@ -31,3 +31,6 @@ exclude = '''
 line_length = 120
 profile = "black"
 multi_line_output = 3
+
+[tool.pytest.ini_options]
+python_functions = ["test*", "*_test"]

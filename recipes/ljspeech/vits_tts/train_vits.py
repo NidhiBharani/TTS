@@ -1,6 +1,8 @@
-import os
 
 from trainer import Trainer, TrainerArgs
+
+import sys
+sys.path.append("/content/TTS")
 
 from TTS.config.shared_configs import BaseAudioConfig
 from TTS.tts.configs.shared_configs import BaseDatasetConfig
@@ -10,9 +12,16 @@ from TTS.tts.models.vits import Vits
 from TTS.tts.utils.text.tokenizer import TTSTokenizer
 from TTS.utils.audio import AudioProcessor
 
-output_path = os.path.dirname(os.path.abspath(__file__))
+
+#output_path = os.path.dirname(os.path.abspath(__file__))
+output_path = "/content/drive/MyDrive/coqui-TTS/LJSpeech-1.1/output/VITS" #for colab
+#output_path = os.path.dirname(os.path.abspath(__file__))
+
+#init configs
 dataset_config = BaseDatasetConfig(
-    name="ljspeech", meta_file_train="metadata.csv", path=os.path.join(output_path, "../LJSpeech-1.1/")
+    name="ljspeech",
+    meta_file_train = "/content/workdir/metadata.csv", #colab
+    path= "/content/workdir"
 )
 audio_config = BaseAudioConfig(
     sample_rate=22050,
@@ -45,7 +54,7 @@ config = VitsConfig(
     text_cleaner="english_cleaners",
     use_phonemes=True,
     phoneme_language="en-us",
-    phoneme_cache_path=os.path.join(output_path, "phoneme_cache"),
+    phoneme_cache_path= "/phoneme_cache", #output_path +
     compute_input_seq_cache=True,
     print_step=25,
     print_eval=True,

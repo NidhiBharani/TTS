@@ -25,6 +25,11 @@ def main():
     # override trainer args from comman-line args
     args, config_overrides = parser.parse_known_args()
     train_args.parse_args(args)
+    if train_args.continue_path and train_args.continue_path.startswith("file://"):
+        # Trainer/coqpit reload continuation configs with open(), which requires
+        # a local path rather than a file:// URL.
+        train_args.continue_path = train_args.continue_path[len("file://") :]
+        args.continue_path = train_args.continue_path
 
     # load config.json and register
     if args.config_path or args.continue_path:
@@ -45,6 +50,9 @@ def main():
             config_base = BaseTrainingConfig()
             config_base.parse_known_args(config_overrides)
             config = register_config(config_base.model)()
+
+    if config.output_path and config.output_path.startswith("file://"):
+        config.output_path = config.output_path[len("file://") :]
 
     # load training samples
     train_samples, eval_samples = load_tts_samples(

@@ -1,4 +1,3 @@
-import os
 
 from trainer import Trainer, TrainerArgs
 
@@ -21,8 +20,8 @@ output_path = "/content/drive/MyDrive/coqui-TTS/LJSpeech-1.1/output"
 
 # init configs
 dataset_config = BaseDatasetConfig(
-    name="ljspeech", 
-    meta_file_train = "/content/workdir/metadata.csv", #colab 
+    name="ljspeech",
+    meta_file_train = "/content/workdir/metadata.csv", #colab
     path= "/content/workdir"
 )
 
@@ -62,7 +61,7 @@ config = Tacotron2Config(  # This is the config that is saved for the future use
     text_cleaner="phoneme_cleaners",
     use_phonemes=True,
     phoneme_language="en-us",
-    phoneme_cache_path= "/phoneme_cache", #output_path + 
+    phoneme_cache_path= "/phoneme_cache", #output_path +
     print_step=25,
     print_eval=True,
     mixed_precision=False,
