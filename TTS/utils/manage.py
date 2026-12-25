@@ -195,7 +195,7 @@ class ModelManager(object):
     def _download_zip_file(file_url, output_folder):
         """Download the github releases"""
         # download the file
-        r = requests.get(file_url)
+        r = requests.get(file_url, timeout=30)
         # extract the file
         try:
             with zipfile.ZipFile(io.BytesIO(r.content)) as z:

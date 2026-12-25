@@ -87,7 +87,7 @@ class ESpeak(BasePhonemizer):
 
     def __init__(self, language: str, backend=None, punctuations=Punctuation.default_puncs(), keep_puncs=True):
         if self._ESPEAK_LIB is None:
-            raise Exception(" [!] No espeak backend found. Install espeak-ng or espeak to your system.")
+            raise RuntimeError(" [!] No espeak backend found. Install espeak-ng or espeak to your system.")
         self.backend = self._ESPEAK_LIB
 
         # band-aid for backwards compatibility
@@ -105,7 +105,7 @@ class ESpeak(BasePhonemizer):
     @backend.setter
     def backend(self, backend):
         if backend not in ["espeak", "espeak-ng"]:
-            raise Exception("Unknown backend: %s" % backend)
+            raise ValueError("Unknown backend: %s" % backend)
         self._ESPEAK_LIB = backend
         # skip first two characters of the retuned text
         # "_ p_ɹ_ˈaɪ_ɚ t_ə n_oʊ_v_ˈɛ_m_b_ɚ t_w_ˈɛ_n_t_i t_ˈuː\n"
@@ -123,7 +123,7 @@ class ESpeak(BasePhonemizer):
         elif is_tool("espeak"):
             self._ESPEAK_LIB = "espeak"
         else:
-            raise Exception("Cannot set backend automatically. espeak-ng or espeak not found")
+            raise RuntimeError("Cannot set backend automatically. espeak-ng or espeak not found")
 
     @staticmethod
     def name():
@@ -151,10 +151,7 @@ class ESpeak(BasePhonemizer):
                 args.append("--ipa=3")
         else:
             # split with '_'
-            if self.backend == "espeak":
-                args.append("--ipa=3")
-            else:
-                args.append("--ipa=1")
+            args.append("--ipa=1")
         if tie:
             args.append("--tie=%s" % tie)
 

@@ -39,7 +39,7 @@ class BaseVocabularyTest(unittest.TestCase):
     def test_char_to_id(self):
         try:
             self.empty_vocab.char_to_id("a")
-            raise Exception("Should have raised KeyError")
+            raise KeyError("Should have raised KeyError")
         except:
             pass
         for k in self.phonemes.vocab:
@@ -48,7 +48,7 @@ class BaseVocabularyTest(unittest.TestCase):
     def test_id_to_char(self):
         try:
             self.empty_vocab.id_to_char(0)
-            raise Exception("Should have raised KeyError")
+            raise KeyError("Should have raised KeyError")
         except:
             pass
         for k in self.phonemes.vocab:

@@ -1,17 +1,17 @@
 repos:
   - repo: 'https://github.com/pre-commit/pre-commit-hooks'
-    rev: v2.3.0
+    rev: v4.6.0
     hooks:
       - id: check-yaml
       - id: end-of-file-fixer
       - id: trailing-whitespace
   - repo: 'https://github.com/psf/black'
-    rev: 20.8b1
+    rev: 24.10.0
     hooks:
       - id: black
         language_version: python3
   - repo: https://github.com/pycqa/isort
-    rev: 5.8.0
+    rev: 5.13.2
     hooks:
       - id: isort
         name: isort (python)
@@ -22,6 +22,6 @@ repos:
         name: isort (pyi)
         types: [pyi]
   - repo: https://github.com/pycqa/pylint
-    rev: v2.8.2
+    rev: v4.0.9
     hooks:
     -   id: pylint

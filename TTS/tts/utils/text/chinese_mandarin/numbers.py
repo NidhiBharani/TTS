@@ -48,7 +48,8 @@ def _num2chinese(num: str, big=False, simp=True, o=False, twoalt=False) -> str:
         else:
             c_twoalt = "二"
     c_unit2 = "万亿兆京垓秭穰沟涧正载" if simp else "萬億兆京垓秭穰溝澗正載"
-    revuniq = lambda l: "".join(k for k, g in itertools.groupby(reversed(l)))
+    def revuniq(l):
+        return "".join(k for k, g in itertools.groupby(reversed(l)))
     nd = str(num)
     result = []
     if nd[0] == "+":

@@ -41,7 +41,7 @@ def segment_test():
 
     try:
         segments = segment(x, segment_ids, segment_size=10)
-        raise Exception("Should have failed")
+        raise ValueError("Should have failed")
     except:
         pass
 
@@ -58,7 +58,7 @@ def rand_segments_test():
     assert all(seg_idxs >= 0), seg_idxs
     try:
         segments, _ = rand_segments(x, x_lens, segment_size=5)
-        raise Exception("Should have failed")
+        raise ValueError("Should have failed")
     except:
         pass
     x_lens_back = x_lens.clone()

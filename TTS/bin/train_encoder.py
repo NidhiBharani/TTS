@@ -168,7 +168,7 @@ def main(args):  # pylint: disable=redefined-outer-name
     elif c.loss == "softmaxproto":
         criterion = SoftmaxAngleProtoLoss(c.model_params["proj_dim"], num_speakers)
     else:
-        raise Exception("The %s  not is a loss supported" % c.loss)
+        raise ValueError("The %s  not is a loss supported" % c.loss)
 
     if args.restore_path:
         checkpoint = load_fsspec(args.restore_path)
@@ -209,10 +209,10 @@ def main(args):  # pylint: disable=redefined-outer-name
 
 
 if __name__ == "__main__":
-    args, c, OUT_PATH, AUDIO_PATH, c_logger, dashboard_logger = init_training()
+    cli_args, c, OUT_PATH, AUDIO_PATH, c_logger, dashboard_logger = init_training()
 
     try:
-        main(args)
+        main(cli_args)
     except KeyboardInterrupt:
         remove_experiment_folder(OUT_PATH)
         try:

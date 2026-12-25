@@ -21,6 +21,8 @@ def expand_abbreviations(text, lang="en"):
         _abbreviations = abbreviations_en
     elif lang == "fr":
         _abbreviations = abbreviations_fr
+    else:
+        raise ValueError(f"Unsupported language: {lang}")
     for regex, replacement in _abbreviations:
         text = re.sub(regex, replacement, text)
     return text

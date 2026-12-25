@@ -1,12 +1,14 @@
 # core deps
-#numpy==1.19.5
+numpy==1.23.5
+packaging
+setuptools<81  # librosa 0.8 uses pkg_resources
 cython
 scipy>=1.4.0
-torch>=1.7
-torchaudio
+torch==2.7.1
+torchaudio==2.7.1
 soundfile
 librosa==0.8.0
-numba==0.53
+numba==0.56.4
 inflect
 tqdm
 anyascii
@@ -24,15 +26,15 @@ matplotlib
 tensorboardX
 pyworld
 # coqui stack
-coqui-trainer
+trainer==0.0.11
 coqpit                                          # config managemenr
 # chinese g2p deps
 jieba
 pypinyin
 # japanese g2p deps
-mecab-python3==1.0.3
+mecab-python3==1.0.10
 unidic-lite==1.0.8
 # gruut+supported langs
-gruut[cs,de,es,fr,it,nl,pt,ru,sv]~=2.0.0
+gruut[cs,de,es,fr,it,nl,pt,ru,sv]~=2.4.0
 # others
 webrtcvad # for VAD

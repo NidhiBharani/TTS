@@ -63,25 +63,21 @@ class BasePhonemizer(abc.ABC):
     @abc.abstractmethod
     def name():
         """The name of the backend"""
-        ...
 
     @classmethod
     @abc.abstractmethod
     def is_available(cls):
         """Returns True if the backend is installed, False otherwise"""
-        ...
 
     @classmethod
     @abc.abstractmethod
     def version(cls):
         """Return the backend version as a tuple (major, minor, patch)"""
-        ...
 
     @staticmethod
     @abc.abstractmethod
     def supported_languages():
         """Return a dict of language codes -> name supported by the backend"""
-        ...
 
     def is_supported_language(self, language):
         """Returns True if `language` is supported by the backend"""
