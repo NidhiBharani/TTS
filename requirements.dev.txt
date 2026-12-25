@@ -1,5 +1,6 @@
 black
 coverage
 isort
-nose
-pylint==2.10.2
+pytest
+pytest-cov
+pylint==4.0.9
