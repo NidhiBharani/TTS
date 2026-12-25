@@ -4,8 +4,9 @@ packaging
 setuptools<81  # librosa 0.8 uses pkg_resources
 cython
 scipy>=1.4.0
-torch==2.7.1
-torchaudio==2.7.1
+torch==2.13.0
+torchaudio==2.11.1
+torchcodec==0.17.0
 soundfile
 librosa==0.8.0
 numba==0.56.4
