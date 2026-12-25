@@ -1,5 +1,6 @@
 # core deps
 numpy==1.23.5
+packaging
 setuptools<81  # librosa 0.8 uses pkg_resources
 cython
 scipy>=1.4.0

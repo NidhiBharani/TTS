@@ -159,8 +159,8 @@ class MelganFeatureLoss(nn.Module):
     def forward(self, fake_feats, real_feats):
         loss_feats = 0
         num_feats = 0
-        for idx, _ in enumerate(fake_feats):
-            for fake_feat, real_feat in zip(fake_feats[idx], real_feats[idx]):
+        for fake_feat_group, real_feat_group in zip(fake_feats, real_feats):
+            for fake_feat, real_feat in zip(fake_feat_group, real_feat_group):
                 loss_feats += self.loss_func(fake_feat, real_feat)
                 num_feats += 1
         loss_feats = loss_feats / num_feats

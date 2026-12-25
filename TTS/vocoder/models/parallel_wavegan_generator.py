@@ -129,7 +129,7 @@ class ParallelWaveganGenerator(torch.nn.Module):
                 # print(f"Weight norm is removed from {m}.")
                 torch.nn.utils.remove_weight_norm(m)
             except ValueError:  # this module didn't have weight norm
-                return
+                pass
 
         self.apply(_remove_weight_norm)
 

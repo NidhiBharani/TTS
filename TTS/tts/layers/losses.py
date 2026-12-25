@@ -338,6 +338,8 @@ class TacotronLoss(torch.nn.Module):
         if not self.config.loss_masking:
             output_lens = None
         # decoder and postnet losses
+        decoder_loss = torch.zeros(1)
+        postnet_loss = torch.zeros(1)
         if self.config.loss_masking:
             if self.decoder_alpha > 0:
                 # #debugging NaN losses

@@ -1,6 +1,5 @@
 import os
 from trainer import Trainer, TrainerArgs
-import sys
 import TTS
 print(os.path.dirname(TTS.__file__))
 from TTS.config.shared_configs import BaseAudioConfig
@@ -10,7 +9,6 @@ from TTS.tts.datasets import load_tts_samples
 from TTS.tts.models.tacotron2 import Tacotron2
 from TTS.tts.utils.text.tokenizer import TTSTokenizer
 from TTS.utils.audio import AudioProcessor
-from TTS.tts.utils.text.phonemizers.ja_jp_phonemizer import JA_JP_Phonemizer
 
 
 # from TTS.tts.datasets.tokenizer import Tokenizer
@@ -21,14 +19,13 @@ print(output_path)
 
 # init configs
 dataset_config = BaseDatasetConfig(
-    name="jsss_ver1_shortform_basic5000", 
+    name="jsss_ver1_shortform_basic5000",
     path = "/home/nidhi/Documents/animedub/audio/data/jsss_ver1/short-form/basic5000",
-    meta_file_train="/home/nidhi/Documents/animedub/audio/data/jsss_ver1/short-form/basic5000/metadata.txt", 
+    meta_file_train="/home/nidhi/Documents/animedub/audio/data/jsss_ver1/short-form/basic5000/metadata.txt",
     #language= "en-us",
     #path=os.path.join(output_path, "../jsss_ver1_shortform_basic5000-1.1/")
     )
 
-from TTS.tts.datasets import load_tts_samples
 # custom formatter implementation
 def formatter(root_path, manifest_file, **kwargs):  # pylint: disable=unused-argument
     """Assumes each line as ```<filename>|<transcription>```
@@ -128,23 +125,3 @@ trainer = Trainer(
 
 # AND... 3,2,1... 🚀
 trainer.fit()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

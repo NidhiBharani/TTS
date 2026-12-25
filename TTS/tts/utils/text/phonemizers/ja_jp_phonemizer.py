@@ -62,11 +62,11 @@ class JA_JP_Phonemizer(BasePhonemizer):
 
 
 if __name__ == "__main__":
-    text = "水をマレーシアから買わなくてはならないのです。"
+    sample_text = "水をマレーシアから買わなくてはならないのです。"
     e = JA_JP_Phonemizer()
     print(e.supported_languages())
     print(e.version())
     print(e.language)
     print(e.name())
     print(e.is_available())
-    print("`" + e.phonemize(text) + "`")
+    print("`" + e.phonemize(sample_text) + "`")

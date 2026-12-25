@@ -2,7 +2,7 @@ import argparse
 import glob
 import os
 from argparse import RawTextHelpFormatter
-from distutils.dir_util import copy_tree
+from shutil import copy_tree
 from multiprocessing import Pool
 
 import librosa
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     if args.output_dir:
         print("Recursively copying the input folder...")
-        copy_tree(args.input_dir, args.output_dir)
+        copy_tree(args.input_dir, args.output_dir, dirs_exist_ok=True)
         args.input_dir = args.output_dir
 
     print("Resampling the audio files...")

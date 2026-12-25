@@ -70,6 +70,9 @@ def load_fsspec(
         Object stored in path.
     """
     with fsspec.open(path, "rb") as f:
+        # Legacy TTS checkpoints contain optimizer/config objects and predate
+        # PyTorch's weights_only default. Callers can still override this.
+        kwargs.setdefault("weights_only", False)
         return torch.load(f, map_location=map_location, **kwargs)
 
 

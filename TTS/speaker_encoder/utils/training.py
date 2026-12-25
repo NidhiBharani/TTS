@@ -1,8 +1,10 @@
+import glob
 import os
+import re
 from dataclasses import dataclass, field
 
 from coqpit import Coqpit
-from trainer import TrainerArgs, get_last_checkpoint
+from trainer import TrainerArgs, get_last_checkpoint as _trainer_get_last_checkpoint
 from trainer.logging import logger_factory
 from trainer.logging.console_logger import ConsoleLogger
 
@@ -10,6 +12,26 @@ from TTS.config import load_config, register_config
 from TTS.tts.utils.text.characters import parse_symbols
 from TTS.utils.generic_utils import get_experiment_folder_path, get_git_branch
 from TTS.utils.io import copy_model_files
+
+
+def get_last_checkpoint(path):
+    """Find trainer checkpoints, including legacy speaker-encoder checkpoints."""
+    if "://" in path:
+        return _trainer_get_last_checkpoint(path)
+
+    legacy_checkpoints = glob.glob(os.path.join(path, "checkpoint_*.pth.tar"))
+    legacy_best_models = glob.glob(os.path.join(path, "best_model*.pth.tar"))
+    if not legacy_checkpoints and not legacy_best_models:
+        return _trainer_get_last_checkpoint(path)
+
+    def sort_key(file_path):
+        match = re.search(r"_(\d+)\.pth\.tar$", file_path)
+        step = int(match.group(1)) if match else -1
+        return step, os.path.getmtime(file_path)
+
+    checkpoint = max(legacy_checkpoints or legacy_best_models, key=sort_key)
+    best_model = max(legacy_best_models or legacy_checkpoints, key=sort_key)
+    return checkpoint, best_model
 
 
 @dataclass

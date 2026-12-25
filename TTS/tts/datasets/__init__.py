@@ -124,13 +124,13 @@ def load_tts_samples(
         # load attention masks for the duration predictor training
         if dataset.meta_file_attn_mask:
             meta_data = dict(load_attention_mask_meta_data(dataset["meta_file_attn_mask"]))
-            for idx, ins in enumerate(meta_data_train_all):
+            for ins in meta_data_train_all:
                 attn_file = meta_data[ins["audio_file"]].strip()
-                meta_data_train_all[idx].update({"alignment_file": attn_file})
+                ins.update({"alignment_file": attn_file})
             if meta_data_eval_all:
-                for idx, ins in enumerate(meta_data_eval_all):
+                for ins in meta_data_eval_all:
                     attn_file = meta_data[ins["audio_file"]].strip()
-                    meta_data_eval_all[idx].update({"alignment_file": attn_file})
+                    ins.update({"alignment_file": attn_file})
         # set none for the next iter
         formatter = None
     return meta_data_train_all, meta_data_eval_all
